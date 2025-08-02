@@ -8,7 +8,7 @@ export default function EmojiPageLoader() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 grid-rows-2 gap-4 scale-95">
           {Array.from({ length: 9 }, (_, i) => (
             <Card
-              className="w-full hover:cursor-pointer hover:shadow-md transition-all duration-200 py-6 rounded-[0.5rem] gap-0"
+              className="w-full hover:cursor-pointer hover:shadow-md transition-all duration-200 py-7 rounded-[0.5rem] gap-0"
               key={i}
             >
               <CardHeader className="p-0">
