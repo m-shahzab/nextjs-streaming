@@ -9,7 +9,7 @@ export default function Home() {
         <p>SSR, React Suspense & Loading Skeleton</p>
         <Button asChild className="mt-8 px-4 rounded-full">
           <Link href="/emoji">
-            <span className="text-2xl">Go to Posts</span>
+            <span className="text-2xl">Go to Emoji</span>
           </Link>
         </Button>
       </div>
