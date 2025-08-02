@@ -37,7 +37,7 @@ const emojiData = [
   },
 ];
 
-const DELAY = 3000;
+const DELAY = 5000;
 
 export interface EmojiData {
   name: string;
