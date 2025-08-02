@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { EmojiData } from "@/lib/getIcon";
+import { use } from "react";
 
 export default function IconCard({ emoji }: { emoji: EmojiData }) {
   return (

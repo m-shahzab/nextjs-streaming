@@ -1,15 +1,24 @@
+import { CardSkeleton } from "@/components/card-sktn";
 import EmojiCard from "@/components/emoji-card";
-import getEmoji from "@/lib/getIcon";
+import getEmoji, { EmojiData } from "@/lib/getIcon";
+import { Suspense, use } from "react";
+
+function EmojiCardPreloader({ emoji }: { emoji: Promise<EmojiData> }) {
+  const emojiData = use(emoji);
+  return <EmojiCard emoji={emojiData} />;
+}
 
 const EmojiList = async () => {
   const emojis = await getEmoji();
-  const emojiData = await Promise.all(emojis);
+
   return (
     <div className="w-full min-h-screen flex justify-center items-center">
       <div className="w-full max-w-4xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 grid-rows-2 gap-4 scale-95">
-          {emojiData.map((emoji, i) => (
-            <EmojiCard key={i} emoji={emoji} />
+          {emojis.map((emojiPromise, i) => (
+            <Suspense key={i} fallback={<CardSkeleton />}>
+              <EmojiCardPreloader emoji={emojiPromise} />
+            </Suspense>
           ))}
         </div>
       </div>
