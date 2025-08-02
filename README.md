@@ -1,36 +1,250 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Streaming Demo 🚀
 
-## Getting Started
+A comprehensive demonstration of Next.js streaming capabilities, showcasing both **page-level streaming** with `loading.tsx` and **component-level streaming** with React Suspense.
 
-First, run the development server:
+## 📋 Table of Contents
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- [Overview](#overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Streaming Implementations](#streaming-implementations)
+- [Branch Structure](#branch-structure)
+- [Getting Started](#getting-started)
+- [API Reference](#api-reference)
+- [Performance Benefits](#performance-benefits)
+
+## 🌟 Overview
+
+This project demonstrates two different streaming approaches in Next.js 15:
+
+1. **Page-Level Streaming** (Main Branch) - Uses `loading.tsx` files for route-level loading states
+2. **Component-Level Streaming** (streaming-with-suspense Branch) - Uses React Suspense for granular streaming control
+
+## ✨ Features
+
+- 🎯 **Page-Level Streaming** with Next.js `loading.tsx`
+- ⚡ **Component-Level Streaming** with React Suspense
+- 🎨 **Tailwind CSS** for styling
+- 🧩 **Radix UI Components** for accessible UI elements
+- 📱 **Responsive Design** with mobile-first approach
+- 🔄 **Skeleton Loading States** for better UX
+- 🎭 **Emoji Grid Display** with simulated async data fetching
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15.4.5
+- **Runtime**: React 19.1.0
+- **Language**: TypeScript 5
+- **Styling**: Tailwind CSS 4
+- **UI Components**: Radix UI
+- **Icons**: Lucide React & React Icons
+- **Package Manager**: pnpm
+
+## 📁 Project Structure
+
+```
+next-streaming/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx          # Root layout
+│   │   ├── page.tsx            # Home page
+│   │   ├── globals.css         # Global styles
+│   │   └── emoji/
+│   │       ├── page.tsx        # Emoji grid page
+│   │       └── loading.tsx     # Page-level loading UI
+│   ├── components/
+│   │   ├── emoji-card.tsx      # Individual emoji card
+│   │   └── ui/                 # Reusable UI components
+│   └── lib/
+│       ├── getIcon.ts          # Emoji data & API simulation
+│       └── utils.ts            # Utility functions
+├── public/                     # Static assets
+└── package.json               # Dependencies & scripts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🌊 Streaming Implementations
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Page-Level Streaming (Main Branch)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Uses Next.js built-in `loading.tsx` file for route-level streaming:
 
-## Learn More
+```typescript
+// src/app/emoji/loading.tsx
+export default function EmojiPageLoader() {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {Array.from({ length: 9 }, (_, i) => (
+        <Card key={i}>
+          <Skeleton className="size-20 mx-auto" />
+          <Skeleton className="h-4 w-3/4 mx-auto" />
+        </Card>
+      ))}
+    </div>
+  );
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+**How it works**:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js automatically shows `loading.tsx` while the page component is loading
+- The entire page streams as a single unit
+- Simple implementation with built-in routing integration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Component-Level Streaming (streaming-with-suspense Branch)
 
-## Deploy on Vercel
+Uses React Suspense for granular control over individual components:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```typescript
+// Example implementation (streaming-with-suspense branch)
+import { Suspense } from "react";
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+export default function EmojiPage() {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {Array.from({ length: 9 }, (_, i) => (
+        <Suspense key={i} fallback={<EmojiCardSkeleton />}>
+          <EmojiCard index={i} />
+        </Suspense>
+      ))}
+    </div>
+  );
+}
+```
+
+**How it works**:
+
+- Each component can stream independently
+- More granular loading states
+- Components appear as they finish loading
+- Better perceived performance for users
+
+## 🌿 Branch Structure
+
+### `main` Branch
+
+- **Focus**: Page-level streaming with `loading.tsx`
+- **Implementation**: Route-based loading states
+- **Use Case**: Simple page transitions and full-page loading
+
+### `streaming-with-suspense` Branch
+
+- **Focus**: Component-level streaming with React Suspense
+- **Implementation**: Individual component streaming
+- **Use Case**: Progressive content loading and complex UIs
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- pnpm (recommended) or npm
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone <repository-url>
+   cd next-streaming
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   pnpm install
+   ```
+
+3. **Run the development server**
+
+   ```bash
+   pnpm dev
+   ```
+
+4. **Open your browser**
+   ```
+   http://localhost:3000
+   ```
+
+### Exploring Different Implementations
+
+1. **Page-Level Streaming** (Current: main branch)
+
+   ```bash
+   git checkout main
+   pnpm dev
+   ```
+
+   Navigate to `/emoji` to see page-level streaming in action.
+
+2. **Component-Level Streaming**
+   ```bash
+   git checkout streaming-with-suspense
+   pnpm dev
+   ```
+   Navigate to `/emoji` to see component-level streaming with Suspense.
+
+## 📊 API Reference
+
+### Data Fetching Function
+
+```typescript
+// src/lib/getIcon.ts
+export interface EmojiData {
+  name: string;
+  icon: string;
+}
+
+async function generateEmojiData(
+  emoji: EmojiData,
+  delay: number
+): Promise<EmojiData>
+
+const getEmoji = async (): Promise<Promise<EmojiData>[]>
+```
+
+**Parameters**:
+
+- `emoji`: EmojiData object containing name and icon
+- `delay`: Maximum random delay in milliseconds (default: 3000ms)
+
+**Returns**: Array of promises that resolve to EmojiData objects
+
+## ⚡ Performance Benefits
+
+### Page-Level Streaming Benefits:
+
+- ✅ Immediate loading feedback
+- ✅ Simple implementation
+- ✅ Built-in Next.js integration
+- ✅ SEO-friendly
+
+### Component-Level Streaming Benefits:
+
+- ✅ Progressive content loading
+- ✅ Better perceived performance
+- ✅ Granular loading control
+- ✅ Improved user engagement
+- ✅ Reduced time to interactive
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Next.js team for excellent streaming capabilities
+- Radix UI for accessible components
+- Tailwind CSS for utility-first styling
+
+---
+
+**Happy Streaming! 🌊**
